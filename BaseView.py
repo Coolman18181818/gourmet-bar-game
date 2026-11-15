@@ -5,10 +5,11 @@ class BaseView(arcade.View):
     WORLD_H = 500
     WORLD_W = 900
     SOUND_VOLUMN = 1.0
-    MONEY = 0
-    ORDER_FEE = 0
+    MONEY = 1000
+    ORDER_FEE = 100
     FOUND = False
     HELPED = False
+    FPS = 60
 
     def __init__(self, backgroundColor):
         super().__init__()
@@ -22,6 +23,8 @@ class BaseView(arcade.View):
         self.camera : arcade.Camera2D = arcade.Camera2D()
         self.camera.projection = arcade.LRBT(0, self.WORLD_W, 0, self.WORLD_H)
         self.camera.position = (0, 0)
+
+        self.fpsTime = 0.0
 
     def on_show_view(self):
         arcade.set_background_color(self.backgroundColor)
