@@ -77,5 +77,5 @@ class Room:
         for i, tex in enumerate(self.textures):
             tex.use(i)
         self.program["cam"] = (cx, eye, cz)
-        self.program["frame"] = int(t / WINDOW_SWAP) % 2
+        self.program["frame"] = int(t / WINDOW_SWAP) % 2 #every 0.5s 
         self.quad.render(self.program)

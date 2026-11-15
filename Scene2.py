@@ -152,14 +152,14 @@ class Scene2(BaseView.BaseView):
     # ------------------------------------------------------------ drawing
     def on_draw(self):
         super().on_draw()
-        self.room.draw(self.cx, self.eye, self.cz, self.t)
+        self.room.draw(self.cx, self.eye, self.cz, self.t)   #1. GPU shader: the room (background [floor, walls, ceiling, windows])
         if self.phase in ("greet", "to_table", "sit"):    # warm glow under Sam's table (from "here is your table")
             gx, gy, k = self.project(GOAL[0], 0, GOAL[1])
             a = int(90 + 60 * math.sin(self.t * 3))
             arcade.draw_ellipse_filled(gx, gy, 300 * k, 70 * k, (255, 210, 120, a))
 
         things = ROOM + [(WAITER_POS[0], 0, self.waiter_z(), WAITER, WAITER_H)]
-        for x, y, z, tex, h in sorted(things, key=lambda th: -th[2]):     # far -> near
+        for x, y, z, tex, h in sorted(things, key=lambda th: -th[2]):     # draw far 1st -> near (last)
             d = z - self.cz
             if d < NEAR:
                 continue
