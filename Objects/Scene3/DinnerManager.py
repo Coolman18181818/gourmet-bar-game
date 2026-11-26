@@ -119,7 +119,7 @@ class DinnerManager():
                     self.waiter.takeAwayFood()
 
         # Eat Food
-        if self.canEat and self.eatingDuration is 0.0:
+        if self.canEat and self.eatingDuration <= 0.0:
             if isinstance(self.currentFood, WaterCup) and self.currentFood.check_collide_with_point(self.eatPoint[0], self.eatPoint[1]):
                 SoundManager.drinking.play()
                 self.currentFood.progress(None)
