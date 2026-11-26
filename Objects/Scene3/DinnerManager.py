@@ -5,6 +5,8 @@ from Objects.Scene3.Dinnerware import Dinnerware
 from Objects.Scene3.Food import Food
 from Objects.Scene3.Fork import Fork
 from Objects.Scene3.SpaghettiBolognese import SpaghettiBolognese
+from Objects.Scene3.WaterCup import WaterCup
+from SoundManager import SoundManager
 
 class DinnerManager():
     def __init__(self, objectsManager: ObjectsManager, center_x, center_y, screen_x, screen_y, doneDinner, dialogBox):
@@ -22,8 +24,10 @@ class DinnerManager():
         self.objectsManager.addObject(self.fork)
 
         self.running = False
-        self.eatPoint = (center_x, center_y - screen_y / 2 + 40)
+        self.eatPoint = (center_x, center_y - screen_y / 2 + 80)
         self.canEat = False
+        self.eatingDuration = 0.0
+        self.maxEatingDuration = 1.0
 
         self.orderListIndex = 0
         # current ordered food count
@@ -63,6 +67,14 @@ class DinnerManager():
         match name:
             case "SpaghettiBolognese":
                 self.currentFood = SpaghettiBolognese(self.objectsManager, 0, 0)
+            case "Water":
+                self.currentFood = WaterCup(self.objectsManager, 0, 0, (80, 180, 230))
+            case "AppleJuice":
+                self.currentFood = WaterCup(self.objectsManager, 0, 0, (255, 255, 0))
+            case "OrangeJuice":
+                self.currentFood = WaterCup(self.objectsManager, 0, 0, (255, 165, 0))
+            case "WatermelonJuice":
+                self.currentFood = WaterCup(self.objectsManager, 0, 0, (252, 108, 133))
             case _:
                 self.currentFood = None
         if self.currentFood is not None:
@@ -78,6 +90,10 @@ class DinnerManager():
     def update(self, delta):
         if not self.running:
             return
+        if self.eatingDuration > 0.0:
+            self.eatingDuration -= delta
+        else:
+            self.eatingDuration = 0.0
         if self.waiter is not None:
             # start provide food
             if self.currentFood is None:
@@ -101,9 +117,19 @@ class DinnerManager():
                 # call waiter take away food
                 elif not self.waiter.isTakingAwayFood():
                     self.waiter.takeAwayFood()
-        if self.canEat:
-            if self.fork.hasFoodPiece() and self.fork.foodPiece.check_collide_with_point(self.eatPoint[0], self.eatPoint[1]):
+
+        # Eat Food
+        if self.canEat and self.eatingDuration is 0.0:
+            if isinstance(self.currentFood, WaterCup) and self.currentFood.check_collide_with_point(self.eatPoint[0], self.eatPoint[1]):
+                SoundManager.drinking.play()
+                self.currentFood.progress(None)
+                self.eatingDuration = self.maxEatingDuration
+            elif self.fork.hasFoodPiece() and self.fork.foodPiece.check_collide_with_point(self.eatPoint[0], self.eatPoint[1]):
+                SoundManager.eating.play()
                 self.fork.eatFoodPiece()
+                self.eatingDuration = self.maxEatingDuration
+
+        # Get Food Piece Progress
         dargedObj = self.objectsManager.dragedObject
         if self.currentFood is not None and not self.currentFood.isFinish() and isinstance(dargedObj, Dinnerware):
             dinnerware : Dinnerware = dargedObj

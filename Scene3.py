@@ -161,7 +161,7 @@ class Scene3(BaseView.BaseView):
             self.nextPhase()
         elif choice == "Payment":
             print(" -- going to payment scene")
-            self.window.show_view(Scene4(self.background_color))
+            self.window.show_view(Scene4(self.backgroundColor))
         self.choiceMenu.close()
 
     # Dinner Methods
@@ -353,6 +353,7 @@ class Scene3(BaseView.BaseView):
             pass
 
 if __name__ == "__main__":
+    Sound.bgmVolume = 0.0
     window = arcade.Window(1080, 720, "Scene 3")
     window.show_view(Scene3(arcade.csscolor.BLACK))
     arcade.run()

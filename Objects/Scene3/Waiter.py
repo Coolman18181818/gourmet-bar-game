@@ -10,7 +10,7 @@ class Waiter(ImageObject):
         self.startx = startx
         self.endx = endx
         self.tablePoint = tablePoint
-        self.speed = 300
+        self.speed = 350
         self.dialogueBox = dialogBox
 
         # 0 = stop, 1 = walk to table, 2 = put food and talk, 3 = walk back
@@ -24,7 +24,7 @@ class Waiter(ImageObject):
         return self.phase == 5 or self.phase == 6
 
     def talk(self):
-        self.dialogueBox.addDialog(Dialogue("Enjoy you dinner!",name="Waiter",sound=SoundManager.waiter))
+        self.dialogueBox.addDialog(Dialogue("Enjoy your meal!",name="Waiter",sound=SoundManager.waiter))
 
     def provideFood(self, food):
         self.food = food
